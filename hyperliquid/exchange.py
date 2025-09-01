@@ -29,6 +29,7 @@ from hyperliquid.utils.signing import (
     sign_multi_sig_action,
     sign_send_asset_action,
     sign_spot_transfer_action,
+    sign_staking_to_spot_transfer_action,
     sign_token_delegate_action,
     sign_usd_class_transfer_action,
     sign_usd_transfer_action,
@@ -1227,3 +1228,18 @@ class Exchange(API):
             self.wallet, action, self.vault_address, nonce, self.expires_after, self.base_url == MAINNET_API_URL
         )
         return self._post_action(action, signature, nonce)
+
+    def staking_to_spot_transfer(self, wei: int) -> Any:
+        timestamp = get_timestamp_ms()
+        action = {
+            "wei": wei,
+            "nonce": timestamp,
+            "type": "cWithdraw",
+        }
+        is_mainnet = self.base_url == MAINNET_API_URL
+        signature = sign_staking_to_spot_transfer_action(self.wallet, action, is_mainnet)
+        return self._post_action(
+            action,
+            signature,
+            timestamp,
+        )
