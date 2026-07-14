@@ -532,6 +532,7 @@ def order_wires_to_order_action(order_wires: list[OrderWire], builder: Any = Non
         action["builder"] = builder
     return action
 
+
 def sign_staking_to_spot_transfer_action(wallet, action, is_mainnet):
     return sign_user_signed_action(
         wallet,
